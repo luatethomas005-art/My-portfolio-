@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Freelance Writer & Content Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f0e8;
+    --warm: #e8dfd0;
+    --accent: #c8502a;
+    --muted: #7a7060;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(15,14,12,0.08);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -5%;
+    width: 55%;
+    height: 110%;
+    background: var(--ink);
+    z-index: 0;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: #4a4540;
+    max-width: 420px;
+    margin-bottom: 2.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--accent);
+    color: #fff;
+    padding: 1rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-cta:hover { background: #a83e1e; transform: translateY(-2px); }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--cream);
+    padding: 2.5rem;
+    max-width: 360px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+  }
+
+  .hero-card-stat {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+  }
+
+  .hero-card-stat:last-child { margin-bottom: 0; }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.3rem;
+  }
+
+  .divider-line {
+    height: 1px;
+    background: rgba(255,255,255,0.12);
+    margin: 1.5rem 0;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ─── SPECIALTIES ─── */
+  .specialties {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .specialties .section-title { color: var(--cream); }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 4rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .spec-item {
+    background: var(--ink);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .spec-item:hover { background: #1a1916; }
+
+  .spec-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .spec-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.7rem;
+  }
+
+  .spec-desc {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.65;
+  }
+
+  /* ─── WORK SAMPLES ─── */
+  .work { background: var(--warm); }
+
+  .work-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .work-intro p {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .samples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .sample-card {
+    background: var(--cream);
+    padding: 2.2rem;
+    border-left: 3px solid transparent;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .sample-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(15,14,12,0.1);
+  }
+
+  .sample-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .sample-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+    color: var(--ink);
+  }
+
+  .sample-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(15,14,12,0.1);
+  }
+
+  .sample-excerpt {
+    font-size: 0.88rem;
+    color: #5a5450;
+    line-height: 1.6;
+  }
+
+  /* ─── PROCESS ─── */
+  .process {
+    background: var(--cream);
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 1.8rem;
+    left: 2rem; right: 2rem;
+    height: 1px;
+    background: rgba(15,14,12,0.12);
+    z-index: 0;
+  }
+
+  .step {
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 3.5rem; height: 3.5rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .step-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--ink); color: var(--cream); }
+  .testimonials .section-label { color: rgba(200,80,42,0.9); }
+  .testimonials .section-title { color: #fff; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .testi-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .testi-quote {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.85);
+    margin-bottom: 1.8rem;
+  }
+
+  .testi-mark {
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: var(--accent);
+    position: absolute;
+    top: 0.5rem; left: 2rem;
+    line-height: 1;
+    opacity: 0.4;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .testi-avatar {
+    width: 42px; height: 42px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .testi-role {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.4);
+    margin-top: 0.1rem;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact-left .section-title {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+
+  .contact-left p {
+    color: var(--muted);
+    margin-top: 1.2rem;
+    font-size: 1rem;
+    max-width: 400px;
+  }
+
+  .contact-details {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .contact-item-icon {
+    width: 36px; height: 36px;
+    background: var(--ink);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    background: transparent;
+    border: 1px solid rgba(15,14,12,0.2);
+    padding: 0.85rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    resize: none;
+    -webkit-appearance: none;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus {
+    border-color: var(--accent);
+  }
+
+  .form-field textarea { min-height: 120px; }
+
+  .submit-btn {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 1rem 2.2rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+  }
+
+  .submit-btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.4);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  footer a { color: rgba(245,240,232,0.4); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+    .hero::before { display: none; }
+    .hero-right { display: none; }
+    section { padding: 5rem 2rem; }
+    .work-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .samples-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Your Name</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Freelance Writer & Content Strategist</p>
+    <h1 class="hero-headline">Words that<br><em>move people</em><br>to act.</h1>
+    <p class="hero-sub">I write high-converting content for brands that want to be remembered — from long-form articles to email campaigns that actually get opened.</p>
+    <a href="#contact" class="hero-cta">
+      Let's work together
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-stat">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Clients served</span>
+      </div>
+      <div class="divider-line"></div>
+      <div class="hero-card-stat">
+        <span class="stat-num">3M+</span>
+        <span class="stat-label">Words published</span>
+      </div>
+      <div class="divider-line"></div>
+      <div class="hero-card-stat">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Client satisfaction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="specialties" id="specialties">
+  <p class="section-label">What I do</p>
+  <h2 class="section-title" style="color:var(--cream); max-width:500px;">Content that earns its place on the page.</h2>
+  <div class="spec-grid">
+    <div class="spec-item">
+      <div class="spec-icon">✍️</div>
+      <div class="spec-title">Long-Form Articles & Blogs</div>
+      <p class="spec-desc">Research-backed, SEO-aware pieces that build authority and drive organic traffic month after month.</p>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">📧</div>
+      <div class="spec-title">Email Copywriting</div>
+      <p class="spec-desc">Sequences and campaigns with the kind of subject lines people actually open — and CTAs they click.</p>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">📣</div>
+      <div class="spec-title">Brand & UX Copy</div>
+      <p class="spec-desc">From taglines to onboarding flows — concise, on-brand copy that reduces friction and builds trust.</p>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">📱</div>
+      <div class="spec-title">Social & Newsletter Content</div>
+      <p class="spec-desc">Consistent, voice-led content that grows audiences and keeps them coming back every week.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section class="work" id="work">
+  <div class="work-intro">
+    <div>
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">Recent projects & publications.</h2>
+    </div>
+    <p>Every piece below was written with a specific business goal in mind — not just to fill a page.</p>
+  </div>
+
+  <div class="samples-grid">
+    <div class="sample-card">
+      <span class="sample-tag">Long-Form / SaaS</span>
+      <h3 class="sample-title">How We Took a B2B Blog from 0 to 40K Monthly Readers</h3>
+      <p class="sample-excerpt">A content strategy case study covering keyword clustering, editorial calendar planning, and conversion optimization across 18 months.</p>
+      <div class="sample-meta">TechCrunch-style case study · 3,200 words</div>
+    </div>
+    <div class="sample-card">
+      <span class="sample-tag">Email Campaign / E-commerce</span>
+      <h3 class="sample-title">7-Part Welcome Sequence That Converted 22% of New Subscribers</h3>
+      <p class="sample-excerpt">Full email funnel built for a DTC skincare brand — from the welcome hook to the final purchase-urgency close.</p>
+      <div class="sample-meta">E-commerce · 7 emails · 22% conversion rate</div>
+    </div>
+    <div class="sample-card">
+      <span class="sample-tag">Brand Copy / Startup</span>
+      <h3 class="sample-title">Homepage & Onboarding Copy for a Series A Fintech</h3>
+      <p class="sample-excerpt">Full UX copy audit and rewrite — hero, features, FAQ, and in-app onboarding tooltips — resulting in a 34% drop in support tickets.</p>
+      <div class="sample-meta">Fintech startup · Web + in-app copy</div>
+    </div>
+    <div class="sample-card">
+      <span class="sample-tag">Newsletter / Creator</span>
+      <h3 class="sample-title">Weekly Newsletter: From 800 to 12K Subscribers in 9 Months</h3>
+      <p class="sample-excerpt">Ghostwritten weekly newsletter for a productivity creator — covering editorial voice, growth hooks, and monetization copy.</p>
+      <div class="sample-meta">Creator economy · 9 months · 12K subs</div>
+    </div>
+    <div class="sample-card">
+      <span class="sample-tag">SEO Article / Health</span>
+      <h3 class="sample-title">The Science of Sleep: Ranking #1 for a 20K/mo Keyword</h3>
+      <p class="sample-excerpt">Deep-dive health article combining expert interviews, clinical research, and on-page SEO to claim and hold the top SERP spot.</p>
+      <div class="sample-meta">Health & wellness · 4,500 words · #1 ranking</div>
+    </div>
+    <div class="sample-card">
+      <span class="sample-tag">LinkedIn / Personal Brand</span>
+      <h3 class="sample-title">LinkedIn Content That Generated 3 Inbound Client Calls/Week</h3>
+      <p class="sample-excerpt">Ghostwritten thought leadership posts for a management consultant — built on a repeatable hook-story-insight framework.</p>
+      <div class="sample-meta">B2B personal brand · 3 calls/week</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <p class="section-label">How I work</p>
+  <h2 class="section-title">Simple, fast, and built around you.</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Discovery Call</h3>
+      <p class="step-desc">We spend 30 minutes aligning on your goals, audience, voice, and what success looks like for this project.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Strategy & Brief</h3>
+      <p class="step-desc">I deliver a clear content brief or outline for your approval before a single draft word is written.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Draft & Revise</h3>
+      <p class="step-desc">You receive a polished first draft within the agreed timeline, plus up to two rounds of revisions.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Delivery</h3>
+      <p class="step-desc">Final files in your preferred format. I'm available for follow-up questions even after handoff.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <p class="section-label">Client Words</p>
+  <h2 class="section-title">What clients say.</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-mark">"</div>
+      <p class="testi-quote">Working with [Your Name] was the easiest content decision we've made. They nailed our voice on the first draft and delivered two days early. Our blog traffic doubled in four months.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div>
+          <div class="testi-name">Sarah R.</div>
+          <div class="testi-role">Head of Marketing, SaaS Startup</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-mark">"</div>
+      <p class="testi-quote">I've hired a lot of writers. [Your Name] is the first one who actually understood the business goal behind the copy — not just the brief. The welcome sequence they wrote still runs and converts beautifully.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JM</div>
+        <div>
+          <div class="testi-name">James M.</div>
+          <div class="testi-role">Founder, DTC E-commerce Brand</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-mark">"</div>
+      <p class="testi-quote">Our newsletter open rates went from 18% to 41% in three months. The editorial voice they built for us is now something our audience genuinely looks forward to each week.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AT</div>
+        <div>
+          <div class="testi-name">Aisha T.</div>
+          <div class="testi-role">Creator & Course Instructor</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-mark">"</div>
+      <p class="testi-quote">Fast, reliable, and genuinely talented. They took a complex technical topic and turned it into content our non-technical audience couldn't stop sharing. Will absolutely hire again.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">DK</div>
+        <div>
+          <div class="testi-name">David K.</div>
+          <div class="testi-role">VP Content, HealthTech Company</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <p class="section-label">Let's work together</p>
+    <h2 class="section-title">Ready to get<br>great content?</h2>
+    <p>I take on a limited number of new clients each month. Tell me about your project and I'll get back to you within 24 hours.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">✉</div>
+        <span>hello@yourname.com</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">⏱</div>
+        <span>Response within 24 hours</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📅</div>
+        <span>Currently accepting new clients</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith">
+      </div>
+      <div class="form-field">
+        <label>Your Email</label>
+        <input type="email" placeholder="jane@company.com">
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Project Type</label>
+      <select>
+        <option value="">Select a service</option>
+        <option>Blog & Long-Form Articles</option>
+        <option>Email Copywriting</option>
+        <option>Brand & Website Copy</option>
+        <option>Newsletter Ghostwriting</option>
+        <option>Social Media Content</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Budget Range</label>
+      <select>
+        <option value="">Select a range</option>
+        <option>Under $500</option>
+        <option>$500 – $1,500</option>
+        <option>$1,500 – $5,000</option>
+        <option>$5,000+</option>
+        <option>Ongoing retainer</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Tell me about your project</label>
+      <textarea placeholder="What are you working on? What's the goal? Any deadline?"></textarea>
+    </div>
+    <button class="submit-btn">Send Message →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Your Name. All rights reserved.</span>
+  <div style="display:flex; gap:2rem;">
+    <a href="#">LinkedIn</a>
+    <a href="#">Twitter / X</a>
+    <a href="#">Substack</a>
+  </div>
+</footer>
+
+</body>
+</html>
